@@ -1,0 +1,26 @@
+# LOCAL development with Postgres (optional: SQLite works with no Docker at all).
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: atomica
+      POSTGRES_PASSWORD: atomica
+      POSTGRES_DB: atomica
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atomica"]
+      interval: 5s
+      retries: 10
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://atomica:atomica@db:5432/atomica
+      SECRET_KEY: dev-only-change-me-dev-only-change-me
+      ALLOWED_ORIGINS: http://localhost:3000
+      LLM_PROVIDER: mock
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:

@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-heading: var(--font-lora), Georgia, Cambria, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Global Atomica Coral-Lavender-Blush tokens */
+  --color-atomica-coral: var(--atomica-coral);
+  --color-atomica-lavender: var(--atomica-lavender);
+  --color-atomica-blush: var(--atomica-blush);
+  --color-atomica-rose: var(--atomica-rose);
+  --color-atomica-deep-rose: var(--atomica-deep-rose);
+  --color-atomica-periwinkle: var(--atomica-periwinkle);
+  --color-atomica-plum: var(--atomica-plum);
+  --color-atomica-sage: var(--atomica-sage);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.875rem;
+
+  /* Light theme (Default) — Soft blush pink background, warm white cards, vibrant coral & soft lavender */
+  --background: #faf6f4;
+  --foreground: #2b2129;
+  --card: #fffefa;
+  --card-elevated: #fbf3f1;
+  --card-foreground: #30202d;
+  --popover: #fffdfc;
+  --popover-foreground: #30202d;
+
+  --primary: #dd5454;
+  --primary-foreground: #ffffff;
+  --secondary: #7c7fb0;
+  --secondary-foreground: #ffffff;
+
+  --muted: #f3ebe8;
+  --muted-foreground: #6f5f6a;
+  --accent: #ececf4;
+  --accent-foreground: #30202d;
+  --destructive: #d9464f;
+  --border: rgba(43, 33, 41, 0.09);
+  --input: rgba(48, 32, 45, 0.14);
+  --ring: #dd5454;
+
+  --sidebar: #f7f1ee;
+  --sidebar-foreground: #30202d;
+  --sidebar-primary: #dd5454;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0e2de;
+  --sidebar-accent-foreground: #8a4356;
+  --sidebar-border: rgba(48, 32, 45, 0.07);
+  --sidebar-ring: #dd5454;
+
+  --atomica-coral: #dd5454;
+  --atomica-lavender: #7c7fb0;
+  --atomica-blush: #e3c8c4;
+  --atomica-rose: #b56a76;
+  --atomica-deep-rose: #8a4356;
+  --atomica-periwinkle: #5d628f;
+  --atomica-plum: #30202d;
+  --atomica-sage: #3d7d62;
+
+  --chart-1: #dd5454;
+  --chart-2: #7c7fb0;
+  --chart-3: #b56a76;
+  --chart-4: #3d7d62;
+  --chart-5: #984d60;
+
+  --card-shadow: 0 1px 2px rgba(43, 33, 41, 0.03);
+  --card-shadow-hover: 0 8px 24px -16px rgba(43, 33, 41, 0.22);
+
+  accent-color: var(--primary);
+  scrollbar-color: rgba(152, 77, 96, 0.3) transparent;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark theme — Very dark near-black canvas with vibrant coral, lavender & rose-plum cards/highlights */
+  --background: #0d0a0d;
+  --foreground: #fffdfc;
+  --card: #1b141a;
+  --card-elevated: #241b23;
+  --card-foreground: #fffdfc;
+  --popover: #221921;
+  --popover-foreground: #fffdfc;
+
+  --primary: #f07171;
+  --primary-foreground: #ffffff;
+  --secondary: #9b9bcc;
+  --secondary-foreground: #ffffff;
+
+  --muted: #261d25;
+  --muted-foreground: #d8c8d2;
+  --accent: #2b2944;
+  --accent-foreground: #fffdfc;
+  --destructive: #ff7a82;
+  --border: rgba(233, 199, 204, 0.14);
+  --input: rgba(233, 199, 204, 0.2);
+  --ring: #f07171;
+
+  --sidebar: #130e13;
+  --sidebar-foreground: #fffdfc;
+  --sidebar-primary: #ff6b6b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 107, 107, 0.2);
+  --sidebar-accent-foreground: #fffdfc;
+  --sidebar-border: rgba(233, 199, 204, 0.11);
+  --sidebar-ring: #ff6b6b;
+
+  --atomica-coral: #ff6b6b;
+  --atomica-lavender: #9b9bcc;
+  --atomica-blush: #e9c7cc;
+  --atomica-rose: #c87983;
+  --atomica-deep-rose: #ff9499;
+  --atomica-periwinkle: #b9bae6;
+  --atomica-plum: #30202d;
+  --atomica-sage: #76c7a3;
+
+  --chart-1: #ff6b6b;
+  --chart-2: #9b9bcc;
+  --chart-3: #c87983;
+  --chart-4: #76c7a3;
+  --chart-5: #e9c7cc;
+
+  --card-shadow: 0 1px 0 rgba(255, 253, 252, 0.05) inset, 0 14px 36px -16px rgba(0, 0, 0, 0.72);
+  --card-shadow-hover: 0 1px 0 rgba(255, 107, 107, 0.16) inset, 0 18px 42px -14px rgba(155, 155, 204, 0.18);
+
+  accent-color: var(--primary);
+  scrollbar-color: rgba(233, 199, 204, 0.28) transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: linear-gradient(165deg, #fcf8f5 0%, #faf3f0 55%, #f4e9e7 100%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(55% 42% at 15% 0%, rgba(221, 84, 84, 0.08), transparent 70%),
+      radial-gradient(50% 40% at 88% 14%, rgba(124, 127, 176, 0.09), transparent 72%);
+    background-attachment: fixed;
+  }
+
+  :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.atomica-card {
+  border-radius: 20px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.atomica-card-interactive:hover {
+  box-shadow: var(--card-shadow-hover);
+  border-color: color-mix(in oklab, var(--primary) 34%, var(--border));
+}
+
+.blush-gradient-card {
+  border-radius: 24px;
+  background-image: linear-gradient(135deg, #c9505a 0%, #a85a6e 52%, #6d71a3 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 14px 32px -20px rgba(138, 67, 86, 0.45);
+}
+
+.dark .blush-gradient-card {
+  background-image: linear-gradient(135deg, #c9505a 0%, #9c4f63 52%, #6d71a3 100%);
+  color: #ffffff;
+  border: 1px solid rgba(233, 199, 204, 0.22);
+  box-shadow: 0 14px 32px -20px rgba(0, 0, 0, 0.55);
+}
+
+.blush-pill-btn {
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #30202d;
+  box-shadow: 0 4px 14px -4px rgba(48, 32, 45, 0.18);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.blush-pill-btn:hover {
+  background-color: #fdf5f6;
+  box-shadow: 0 8px 20px -6px rgba(48, 32, 45, 0.24);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Quiet surfaces: hierarchy from space and type, not stacked boxes. */
+.surface-quiet {
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

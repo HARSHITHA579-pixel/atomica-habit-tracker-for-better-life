@@ -1,0 +1,15 @@
+**/.git
+.gitignore
+.env
+.env.*
+*.db
+__pycache__
+.pytest_cache
+.venv
+venv
+tests
+docs
+deploy
+frontend-patch
+scripts/*
+!scripts/migrate.py
